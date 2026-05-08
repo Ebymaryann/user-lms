@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Dashboard Page -->
+      <section id="dashboardPage" class="page active">
+        <div class="header">
+          <h1>Student Dashboard</h1>
+          <button id="addStudentBtn" class="primary-btn">
+            Add New Student
+          </button>
+        </div>
+
+        <div class="search-container">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by name or email..."
+          />
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Create/Edit Student Page -->
+      <section id="formPage" class="page">
+        <div class="form-card">
+          <h2 id="formTitle">Add Student</h2>
+
+          <form id="studentForm">
+            <input type="hidden" id="studentId" />
+
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="name" name="fullname" required />
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="text" id="phone" name="phone" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Save Student</button>
+
+              <button type="button" id="cancelBtn" class="secondary-btn">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="editFormPage" class="page">
+        <div class="form-card">
+          <h2>Update Student</h2>
+
+          <form id="editStudentForm">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="name" name="fullname-edit" required />
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email-edit" required />
+            </div>
+
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="text" id="phone" name="phone-edit" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="primary-btn">Update Student</button>
+
+              <button
+                type="button"
+                onclick="viewDashboard()"
+                class="secondary-btn"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
